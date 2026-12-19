@@ -38,3 +38,10 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/lib/engine/assign.ts` with 16 tests written first. Tasks are ordered so dependencies come first, then by priority and size; dependency loops can't freeze it. Each member is scored as `10 × skill level − 30 × how full they'd be − 100 if it pushes them over 100%`.
 - **Every assignment has a reason**, e.g. "Strongest available in Coding · Coding 5/5 · 7h free after this". If nobody has the skill, it says so honestly and gives it to whoever has the most free time.
 - **Verified by:** tests failed first (module missing), then 33/33 passed, including "spreads load instead of piling onto the specialist".
+
+### 4. Deadline risk with a named bottleneck (11:05–11:12)
+- **Tool:** Claude Code
+- **What I asked:** Tell the leader early whether the team will make the deadline, and *why not* if it won't.
+- **What AI produced:** `src/lib/engine/risk.ts` with 10 tests written first. It checks 8 rules in order: deadline passed, not enough total time, someone overloaded with nobody free to help, someone overloaded, a skill bottleneck (e.g. "Design work needs 6h but members strong in Design have only 5h"), someone near their limit, unassigned tasks, otherwise on track.
+- **What I reviewed or changed:** made sure the app never shows "Infinity%" when someone has no free time; it says "no free time left" instead.
+- **Verified by:** tests failed first, then 43/43 passed.
