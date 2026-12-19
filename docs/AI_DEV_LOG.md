@@ -45,3 +45,10 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/lib/engine/risk.ts` with 10 tests written first. It checks 8 rules in order: deadline passed, not enough total time, someone overloaded with nobody free to help, someone overloaded, a skill bottleneck (e.g. "Design work needs 6h but members strong in Design have only 5h"), someone near their limit, unassigned tasks, otherwise on track.
 - **What I reviewed or changed:** made sure the app never shows "Infinity%" when someone has no free time; it says "no free time left" instead.
 - **Verified by:** tests failed first, then 43/43 passed.
+
+### 5. Instant rebalance (the signature feature) (11:12–11:20)
+- **Tool:** Claude Code
+- **What I asked:** When someone becomes unavailable or leaves, fix the plan with the *fewest possible changes* and say exactly what changed.
+- **What AI produced:** `src/lib/engine/rebalance.ts` with 9 tests written first. It only takes work off people who are now over their free time (lowest priority first, then smallest), leaves everyone else's tasks alone, never moves finished work, and keeps in-progress work unless the person has no time at all. It then places the freed tasks with the same fair scoring and writes a summary like "Moved 2 tasks (7h). Deadline: At risk → On track."
+- **What I reviewed or changed:** "Deadline before" means the risk the change *would* cause if nobody re-planned, so the summary shows the real problem and the fix.
+- **Verified by:** tests failed first, then 52/52 passed.
