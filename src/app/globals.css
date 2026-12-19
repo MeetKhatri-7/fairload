@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * FairLoad design tokens: a student's graph-paper notebook.
+ * Navy ink on cool paper, a highlighter yellow for "what just changed",
+ * and three load colours that mean the same thing everywhere: ok, near the limit, overloaded.
+ */
+@theme {
+  --color-paper: #f6f8fc;
+  --color-sheet: #ffffff;
+  --color-grid: #e4eaf4;
+  --color-line: #d3dbe8;
+  --color-ink: #172440;
+  --color-ink-soft: #55627d;
+  --color-ok: #15875f;
+  --color-ok-bg: #e3f4ec;
+  --color-near: #a86a06;
+  --color-near-bar: #e3a02f;
+  --color-near-bg: #fdf1dc;
+  --color-over: #c53030;
+  --color-over-bg: #fbe5e5;
+  --color-mark: #ffe45c;
+  --color-brand: #2449c7;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* A highlighter stroke for things that just changed. */
+.mark {
+  background: linear-gradient(transparent 55%, var(--color-mark) 55%, var(--color-mark) 92%, transparent 92%);
+}
+
+@keyframes highlight-fade {
+  from { background-color: var(--color-mark); }
+  to { background-color: transparent; }
+}
+.just-moved {
+  animation: highlight-fade 2.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

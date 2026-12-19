@@ -67,3 +67,10 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **How Gemini is used:** structured JSON output with a fixed schema. The system instruction tells Gemini it is planning for a high-school team with classes and homework. The prompt asks for 6–15 concrete tasks, a skill from the team's own list, 0.5–20 hours each, and dependencies only on earlier tasks.
 - **Safety net:** every Gemini answer is checked: hours are clamped, unknown skills are mapped ("ui design" → Design), bad dependencies are dropped, and junk is rejected. If Gemini fails, times out (25 s) or there is no key, the app uses a starter template and tells the user.
 - **Verified by:** tests failed first, then 78/78 passed. Tested the live route: invalid input is rejected, and the fallback works.
+
+### 8. Look and feel, landing page (12:00–12:20)
+- **Tool:** Claude Code (with a front-end design guideline)
+- **What I asked:** A clean, friendly design for students that doesn't look like a generic template.
+- **What AI produced:** a "graph-paper notebook" look: navy ink on a light grid, a yellow highlighter colour for anything that just changed, and the same green / amber / red everywhere for OK / near the limit / overloaded. Fonts: Bricolage Grotesque for headings, Atkinson Hyperlegible (designed for readability) for text. The signature element is the **"fair line" chart**: everyone's workload as bars against a dashed 100%-of-free-time line.
+- **Landing page:** the problem in one sentence, the live demo team's chart, and the three features.
+- **Verified by:** checked in the browser. Lint is clean.
