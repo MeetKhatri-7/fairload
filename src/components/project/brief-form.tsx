@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { addDays } from '@/lib/dates';
+import { addDays, isIsoDate } from '@/lib/dates';
 import type { Project } from '@/lib/types';
 import { Button, inputCls } from '@/components/ui';
 
@@ -64,7 +64,7 @@ export function BriefForm({ project, skills, today, hasTasks, onProjectChange, o
       <div className="flex flex-wrap items-end gap-4">
         <label className="grid gap-1 text-sm font-bold">
           Deadline
-          <input type="date" className={inputCls} min={addDays(today, 1)} value={project.deadline} onChange={(e) => onProjectChange({ ...project, deadline: e.target.value })} />
+          <input type="date" className={inputCls} min={addDays(today, 1)} value={project.deadline} onChange={(e) => isIsoDate(e.target.value) && onProjectChange({ ...project, deadline: e.target.value })} />
         </label>
         <Button type="submit" disabled={!valid || loading} className="w-full sm:w-auto sm:min-w-64">
           <Sparkles size={18} className={loading ? 'animate-spin' : ''} />

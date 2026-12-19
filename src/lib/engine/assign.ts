@@ -105,3 +105,29 @@ export function assignAll(ws: Workspace, today: string, opts: { keepExisting?: b
 
   return ws.tasks.map((t) => result.get(t.id) ?? t);
 }
+
+/**
+ * Rewrites the "why" of every open, assigned task from the current team and loads,
+ * so reasons stay true after skills or free time change.
+ */
+export function refreshReasons(ws: Workspace, today: string, onlyIds?: Set<string>): Task[] {
+  const capacity = new Map(ws.members.map((m) => [m.id, memberCapacity(m, ws.project, today)]));
+  const assigned = new Map(ws.members.map((m) => [m.id, 0]));
+  for (const t of ws.tasks) if (t.status !== 'done' && t.assigneeId && assigned.has(t.assigneeId)) assigned.set(t.assigneeId, assigned.get(t.assigneeId)! + t.estimatedHours);
+  const free = (id: string) => capacity.get(id)! - assigned.get(id)!;
+
+  return ws.tasks.map((t) => {
+    if (t.status === 'done' || !t.assigneeId || !capacity.has(t.assigneeId) || (onlyIds && !onlyIds.has(t.id))) return t;
+    const m = ws.members.find((x) => x.id === t.assigneeId)!;
+    const lvl = level(m, t.skill);
+    const left = roundHalf(Math.max(0, free(m.id)));
+    let reason: string;
+    if (free(m.id) < 0) reason = `Over capacity — no one has enough free time for this (${t.skill} ${lvl}/5)`;
+    else if (ws.members.every((x) => level(x, t.skill) === 0)) reason = `No one on the team has ${t.skill} — given to ${m.name}, who has time for it (${left}h left)`;
+    else {
+      const strongest = !ws.members.some((x) => x.id !== m.id && free(x.id) > 0 && level(x, t.skill) > lvl);
+      reason = `${strongest ? `Strongest available in ${t.skill} · ` : ''}${t.skill} ${lvl}/5 · ${left}h free after their tasks`;
+    }
+    return { ...t, reason };
+  });
+}

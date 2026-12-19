@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { CalendarOff } from 'lucide-react';
+import { CalendarOff, Shuffle } from 'lucide-react';
 import { ChangePanel } from '@/components/dashboard/change-panel';
 import { RiskBanner } from '@/components/dashboard/risk-banner';
 import { TaskBoard } from '@/components/dashboard/task-board';
@@ -50,6 +50,11 @@ export default function DashboardPage() {
     changeTeam((p) => ({ ...p, members: p.members.map((m) => (m.id === memberId ? { ...m, unavailable: [] } : m)) }));
   }
 
+  function rebalanceNow() {
+    setHeadline('Re-planned with the latest hours and skills.');
+    changeTeam((p) => p);
+  }
+
   function setStatus(id: string, status: TaskStatus) {
     update((p) => ({ ...p, tasks: p.tasks.map((t) => (t.id === id ? { ...t, status } : t)) }));
   }
@@ -86,6 +91,11 @@ export default function DashboardPage() {
       </div>
 
       <RiskBanner risk={risk} />
+      {risk.status !== 'on-track' && (loads.some((l) => l.level === 'over') || ws.tasks.some((t) => t.status !== 'done' && !t.assigneeId)) && (
+        <div className="-mt-3 flex justify-end">
+          <Button variant="secondary" onClick={rebalanceNow}><Shuffle size={16} /> Rebalance now</Button>
+        </div>
+      )}
 
       {showChange && (
         <ChangePanel change={ws.lastChange!} members={ws.members} headline={headline} onDismiss={() => { setHeadline(''); update((p) => ({ ...p, lastChange: null })); }} />

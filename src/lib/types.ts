@@ -67,6 +67,8 @@ export interface Workspace {
   tasks: Task[];
   lastChange: ChangeSummary | null;
   aiSource: 'gemini' | 'template' | null;
+  /** Set on the built-in demo team, which is rebuilt for today's date on a new day. */
+  isDemo?: boolean;
 }
 
 export interface MemberLoad {

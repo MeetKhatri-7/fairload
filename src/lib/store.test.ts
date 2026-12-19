@@ -37,3 +37,27 @@ describe('store', () => {
     expect(loadWorkspace(TODAY, s).members).toHaveLength(5);
   });
 });
+
+describe('store — review fixes', () => {
+  it('falls back to the demo when tasks contain junk', () => {
+    const bad = { ...emptyWorkspace(TODAY), tasks: [null] };
+    expect(loadWorkspace(TODAY, memStorage({ [STORAGE_KEY]: JSON.stringify(bad) })).members).toHaveLength(5);
+  });
+  it('falls back to the demo when the project has no deadline', () => {
+    const bad = { ...emptyWorkspace(TODAY), project: { title: '', description: '', startDate: TODAY } };
+    expect(loadWorkspace(TODAY, memStorage({ [STORAGE_KEY]: JSON.stringify(bad) })).members).toHaveLength(5);
+  });
+  it('rebuilds an untouched-date demo for today so the live demo never drifts', () => {
+    const s = memStorage();
+    resetDemo('2026-12-10', s);
+    const ws = loadWorkspace(TODAY, s);
+    expect(ws.project.startDate).toBe(TODAY);
+    expect(ws.isDemo).toBe(true);
+  });
+  it('keeps a user workspace from an earlier day as it is', () => {
+    const s = memStorage();
+    const own = { ...emptyWorkspace('2026-12-10'), teamName: 'Mine' };
+    saveWorkspace(own, s);
+    expect(loadWorkspace(TODAY, s)).toEqual(own);
+  });
+});

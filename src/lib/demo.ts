@@ -54,6 +54,7 @@ export function createDemoWorkspace(today: string): Workspace {
     tasks,
     lastChange: null,
     aiSource: 'template',
+    isDemo: true,
   };
   return { ...ws, tasks: assignAll(ws, today) };
 }

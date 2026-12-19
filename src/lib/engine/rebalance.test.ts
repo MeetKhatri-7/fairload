@@ -98,3 +98,30 @@ describe('applyTeamChange', () => {
     expect(riskAfter).not.toBe('will-miss'); // ...and the rebalance fixed it
   });
 });
+
+describe('applyTeamChange — review fixes', () => {
+  it('moves in-progress work too when todo work alone cannot fix the overload', () => {
+    const prev = base();
+    prev.tasks = prev.tasks.map((t) => (t.assigneeId === 'arjun' ? { ...t, status: 'doing' as const } : t));
+    const r = applyTeamChange(prev, arjunAway(prev), TODAY);
+    expect(r.lastChange!.moves.length).toBeGreaterThanOrEqual(1);
+    const arjunHours = r.tasks.filter((t) => t.assigneeId === 'arjun' && t.status !== 'done').reduce((s, t) => s + t.estimatedHours, 0);
+    expect(arjunHours).toBeLessThanOrEqual(6);
+  });
+
+  it('moves todo work off someone who lost the skill when a skilled teammate has room', () => {
+    const prev = base();
+    prev.members = prev.members.map((m) => (m.id === 'kabir' ? { ...m, hoursPerDay: 5 } : m)); // 25h, room for all 15h
+    const next = { ...prev, members: prev.members.map((m) => (m.id === 'arjun' ? { ...m, skills: {} } : m)) };
+    const r = applyTeamChange(prev, next, TODAY);
+    expect(r.tasks.filter((t) => t.skill === 'Coding' && t.status === 'todo').every((t) => t.assigneeId !== 'arjun')).toBe(true);
+  });
+
+  it('refreshes the reason of tasks that stay put after a skill change', () => {
+    const prev = base();
+    prev.tasks = prev.tasks.map((t) => ({ ...t, reason: 'Coding 5/5 · old' }));
+    const next = { ...prev, members: prev.members.map((m) => (m.id === 'kabir' ? { ...m, skills: { Coding: 4 } } : m)) };
+    const r = applyTeamChange(prev, next, TODAY);
+    expect(r.tasks.find((t) => t.id === 'k1')!.reason).toContain('Coding 4/5');
+  });
+});

@@ -103,3 +103,16 @@ Times are taken from the git commit history. This log records every place AI was
 - **What was checked:** saved data corrupted on purpose → the app recovers to the demo team. Deadline set to today plus a teammate with 0 free hours → "Will miss the deadline", "No time left", and no "NaN"/"Infinity" anywhere on screen. Phone width (375px) on every page.
 - **Found and fixed:** the project page was 50px wider than a phone screen (the task controls didn't wrap). Fixed and re-checked: no horizontal scrolling.
 - **Verified by:** 78/78 tests, lint clean, live site deploys and returns Gemini tasks.
+
+### 14. Independent code review and fixes (11:55–12:25)
+- **Tool:** a separate, fresh Claude reviewer that read all the code with no memory of writing it, then Claude Code to fix what it found
+- **What the reviewer checked:** the five risky situations from the plan (deadline today, someone with no free time, bad AI answers, a skill nobody has, damaged saved data). All five passed.
+- **What it found, and the fixes (each fix has a test that failed before it and passes after):**
+  1. *Critical:* clearing the deadline field could crash the dashboard. Dates are now validated everywhere, and an error page lets you restore the demo.
+  2. The banner said "Rebalance to fix" with no button for it. Added **"Rebalance now"**, and re-planning can now also move in-progress work when that's the only way.
+  3. The saved demo team "aged" day by day and would read "At risk" during the demo. It's now rebuilt for today's date.
+  4. The AI endpoint could be spammed and use up the free Gemini quota. Added a limit of 6 requests per minute per visitor, and length limits.
+  5. Changing someone's skills didn't update their tasks or the "Why" text. Both are fixed.
+  6. Damaged saved data could still crash in one case. Each saved item's shape is now checked.
+- **Left for later (minor):** five small issues (e.g. a tab left open past midnight keeps yesterday's date), listed in the repo.
+- **Verified by:** 92/92 tests, lint clean, browser check with no console errors.

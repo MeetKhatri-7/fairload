@@ -1,5 +1,5 @@
 import type { Move, Priority, RiskStatus, Task, Workspace } from '@/lib/types';
-import { assignAll } from './assign';
+import { assignAll, refreshReasons } from './assign';
 import { computeLoads } from './loads';
 import { assessRisk } from './risk';
 
@@ -20,29 +20,38 @@ export function applyTeamChange(prev: Workspace, next: Workspace, today: string)
     t.status !== 'done' && t.assigneeId !== null && !memberIds.has(t.assigneeId) ? { ...t, assigneeId: null } : t,
   );
 
-  // 2. Take work off anyone now over capacity: lowest priority first, then smallest.
+  // 2a. Todo work given to someone who no longer has the skill, while a teammate does, is freed.
   const unassign = new Set<string>();
-  for (const load of computeLoads({ ...next, tasks }, today)) {
+  const levelOf = (memberId: string, skill: string) => next.members.find((m) => m.id === memberId)?.skills[skill] ?? 0;
+  for (const t of tasks) {
+    if (t.status !== 'todo' || !t.assigneeId) continue;
+    if (levelOf(t.assigneeId, t.skill) === 0 && next.members.some((m) => (m.skills[t.skill] ?? 0) > 0)) unassign.add(t.id);
+  }
+
+  // 2b. Take work off anyone now over capacity: todo work first (lowest priority, then smallest),
+  //     then in-progress work if that is still not enough.
+  const free = (ts: Task[]) => ts.map((t) => (unassign.has(t.id) ? { ...t, assigneeId: null } : t));
+  for (const load of computeLoads({ ...next, tasks: free(tasks) }, today)) {
     if (load.level !== 'over') continue;
-    const theirs = tasks.filter((t) => t.assigneeId === load.memberId && t.status !== 'done');
-    if (load.capacity === 0) {
-      theirs.forEach((t) => unassign.add(t.id));
-      continue;
-    }
+    const theirs = tasks.filter((t) => t.assigneeId === load.memberId && t.status !== 'done' && !unassign.has(t.id));
+    const byLeastImportant = (a: Task, b: Task) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] || a.estimatedHours - b.estimatedHours;
+    const candidates = [
+      ...theirs.filter((t) => t.status === 'todo').sort(byLeastImportant),
+      ...theirs.filter((t) => t.status === 'doing').sort(byLeastImportant),
+    ];
     let assigned = load.assigned;
-    const candidates = theirs
-      .filter((t) => t.status === 'todo')
-      .sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] || a.estimatedHours - b.estimatedHours);
     for (const t of candidates) {
-      if (assigned <= load.capacity) break;
+      if (assigned <= load.capacity && load.capacity > 0) break;
       unassign.add(t.id);
       assigned -= t.estimatedHours;
     }
   }
-  tasks = tasks.map((t) => (unassign.has(t.id) ? { ...t, assigneeId: null } : t));
+  tasks = free(tasks);
 
   // 3. Place the freed work fairly; everything else stays put.
   tasks = assignAll({ ...next, tasks }, today, { keepExisting: true });
+  const placed = new Set(tasks.filter((t) => unassign.has(t.id) || !memberIds.has(t.assigneeId ?? '')).map((t) => t.id));
+  tasks = refreshReasons({ ...next, tasks }, today, new Set(tasks.filter((t) => !placed.has(t.id)).map((t) => t.id)));
 
   // 4. Summarise what changed.
   const prevAssignee = new Map(prev.tasks.map((t) => [t.id, t.assigneeId]));
