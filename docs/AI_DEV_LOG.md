@@ -59,3 +59,11 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/lib/demo.ts` (Team Nova: 5 fictional Grade 12 students building "EcoWatt", a school energy-saving website, with 14 tasks), `src/lib/store.ts` (saves to the browser; falls back to the demo if saved data is corrupt or storage is blocked), `src/components/workspace-provider.tsx`, and 12 tests written first.
 - **What was reviewed or changed:** the first demo plan looked unfair: Kabir had 17% of his time used while Zoya had 90%. Claude caught this while inspecting the output and doubled the load weight in the scoring (30 → 60), so the demo is now spread between 37% and 65%. I also checked the demo story: "Arjun has exams for 5 days" → At risk → one 6h task moves to Kabir → On track.
 - **Verified by:** tests failed first, then 64/64 passed. Lint clean.
+
+### 7. Gemini task breakdown with a safety net (11:40–12:00)
+- **Tools:** Claude Code (to write it) and **Gemini API (used inside the app)**
+- **What I asked:** Let the leader describe the project in plain words and have Gemini turn it into tasks with skills, hours, priority and dependencies. It must never break the demo.
+- **What AI produced:** `src/app/api/breakdown/route.ts` (server-only, so the key is never in the browser), `src/lib/ai/prompt.ts`, `src/lib/ai/parse.ts`, `src/lib/ai/template.ts`, and 14 tests written first.
+- **How Gemini is used:** structured JSON output with a fixed schema. The system instruction tells Gemini it is planning for a high-school team with classes and homework. The prompt asks for 6–15 concrete tasks, a skill from the team's own list, 0.5–20 hours each, and dependencies only on earlier tasks.
+- **Safety net:** every Gemini answer is checked: hours are clamped, unknown skills are mapped ("ui design" → Design), bad dependencies are dropped, and junk is rejected. If Gemini fails, times out (25 s) or there is no key, the app uses a starter template and tells the user.
+- **Verified by:** tests failed first, then 78/78 passed. Tested the live route: invalid input is rejected, and the fallback works.
