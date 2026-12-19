@@ -86,3 +86,8 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/app/project/page.tsx`, `src/components/project/brief-form.tsx`, `src/components/project/task-review-table.tsx`. The leader writes the project in plain words and picks a deadline, then presses **"Break it down with AI"**. They can edit every suggested task (title, skill, hours, priority), delete or add tasks, and then press **"Share out the tasks fairly"**.
 - **Design decision:** the screen says plainly that hours are AI estimates and that nothing is assigned until the leader confirms. A badge shows whether tasks came from Gemini or the starter plan.
 - **Verified by:** in the browser, with Gemini unavailable the starter plan and a notice appear, and the rows are editable.
+
+### 11–12. Dashboard and the "Someone can't work?" re-plan (12:55–13:25)
+- **Tool:** Claude Code
+- **What AI produced:** `src/app/dashboard/page.tsx` and components for the deadline banner, the fair-line chart, a card per teammate (percent of free time used, hours, away days, tasks), and a task board (To do / Doing / Done) where every task shows **"Why: …"**. There is also the **"Someone can't work?"** dialog (who, from when, how many days, why) and a **"what changed"** panel that lists every moved task (from → to) and the deadline status before → after. Moved tasks flash with a highlighter colour.
+- **Verified by:** in the browser on the demo team: marking Arjun away for 5 days of exams gives "Moved 1 task (6h). Deadline: At risk → On track." *Build the saving-tips page* moves from Arjun to Kabir, and Arjun drops to 11h of his 15h free (73%). Marking a task Done lowers the person's bar live.
