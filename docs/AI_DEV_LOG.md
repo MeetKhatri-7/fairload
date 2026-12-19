@@ -57,5 +57,5 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **Tool:** Claude Code
 - **What I asked:** A realistic sample team so judges see a working plan instantly, plus saving that never crashes.
 - **What AI produced:** `src/lib/demo.ts` (Team Nova: 5 fictional Grade 12 students building "EcoWatt", a school energy-saving website, with 14 tasks), `src/lib/store.ts` (saves to the browser; falls back to the demo if saved data is corrupt or storage is blocked), `src/components/workspace-provider.tsx`, and 12 tests written first.
-- **What I reviewed or changed:** the first demo plan looked unfair: Kabir had 17% of his time used while Zoya had 90%. I had the load weight in the scoring doubled (30 → 60), so the demo is now spread between 37% and 65%. I also checked the demo story: "Arjun has exams for 5 days" → At risk → one 6h task moves to Kabir → On track.
+- **What was reviewed or changed:** the first demo plan looked unfair: Kabir had 17% of his time used while Zoya had 90%. Claude caught this while inspecting the output and doubled the load weight in the scoring (30 → 60), so the demo is now spread between 37% and 65%. I also checked the demo story: "Arjun has exams for 5 days" → At risk → one 6h task moves to Kabir → On track.
 - **Verified by:** tests failed first, then 64/64 passed. Lint clean.
