@@ -91,3 +91,9 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **Tool:** Claude Code
 - **What AI produced:** `src/app/dashboard/page.tsx` and components for the deadline banner, the fair-line chart, a card per teammate (percent of free time used, hours, away days, tasks), and a task board (To do / Doing / Done) where every task shows **"Why: …"**. There is also the **"Someone can't work?"** dialog (who, from when, how many days, why) and a **"what changed"** panel that lists every moved task (from → to) and the deadline status before → after. Moved tasks flash with a highlighter colour.
 - **Verified by:** in the browser on the demo team: marking Arjun away for 5 days of exams gives "Moved 1 task (6h). Deadline: At risk → On track." *Build the saving-tips page* moves from Arjun to Kabir, and Arjun drops to 11h of his 15h free (73%). Marking a task Done lowers the person's bar live.
+
+### 7b. Choosing the right Gemini model (11:35–11:50)
+- **Tool:** Claude Code, testing the Gemini API with my key
+- **What happened:** the first model from the SDK's docs (`gemini-3.8-flash`) worked but took **52 seconds**, which is far too slow for a live demo. Claude timed the available fast models on the real prompt: `gemini-3.5-flash-lite` returned 11 valid tasks in about 6.5 s and `gemini-3.1-flash-lite` 10 tasks in about 5 s. `gemini-2.5-flash` is no longer available to new keys.
+- **Decision:** use `gemini-3.5-flash-lite`, fall back to `gemini-3.1-flash-lite` if it fails, then to the starter plan. Each model gets 18 s at most.
+- **Verified by:** local API call returned `source: gemini` with 9 tasks and sensible dependencies (e.g. "Write the project report" after "Gather energy use data").
