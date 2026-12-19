@@ -1,0 +1,26 @@
+# AI & Development Log: FairLoad
+
+ATLAS Hackathon 2026: Prompt to Product, Round 1 (MG4 – Team Workload Balancer)
+
+> Rule: "Participants are permitted to use AI tools during the development process but must maintain and submit an AI & Development Log documenting their usage."
+
+This log records every place AI was used: to plan and write the product (Claude Code) and inside the product (Gemini API). Times are IST, 19–20 Dec 2026. Git commit history in the public repo backs up each entry.
+
+**Format of each entry:** tool · what I asked · what AI produced · what I reviewed or changed · how it was verified.
+
+---
+
+### 0. Problem analysis, idea critique and design (10:00–10:40)
+- **Tool:** Claude Code (Claude Opus 5.5)
+- **What I asked:** Analyse the hackathon brief and topic MG4, give an honest critique of my idea (an AI that takes the team's details and the project, then distributes the work), and help me plan.
+- **What AI produced:** A critique (my office-team scenario didn't match the "student teams" brief; "AI splits tasks" alone is a common idea), clarifying questions, three storage approaches, a written design doc, and a 14-step build plan.
+- **What I decided:** Set the product in student project teams. Use Google Gemini (free key) for AI. Keep data in the browser (no login) for Round 1 and add a share link only if time allows. Keep the instant "someone's unavailable → rebalance" as the signature feature. I also gave AI the official judging criteria and rules, which changed the plan (this log, research survey).
+- **Key design decision:** The AI only breaks the project into tasks. Assignment, overload and rebalancing are a deterministic, explainable algorithm, so results are consistent and every decision has a reason.
+- **Verified by:** A separate AI reviewer read the design as if it had to build from it. Its open questions were answered before planning.
+
+### 1. Project setup (10:30–)
+- **Tool:** Claude Code
+- **What I asked:** Start step 1 of the plan.
+- **What AI produced:** Next.js 16 + TypeScript + Tailwind project, Vitest test setup, this log, and the survey questions in `docs/research/survey-questions.md`.
+- **What I reviewed or changed:** Created the GitHub repo and the Vercel project myself, and added my Gemini key to Vercel. Sent the survey to classmates.
+- **Verified by:** `npm test` passes. Starter page deploys on Vercel.
