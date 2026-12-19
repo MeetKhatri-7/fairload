@@ -35,7 +35,7 @@ export function TaskReviewTable({ tasks, skills, onChange }: { tasks: Task[]; sk
                 </p>
               )}
             </div>
-            <div className="flex gap-2 md:contents">
+            <div className="flex flex-wrap gap-2 md:contents">
               <select aria-label="Main skill" className={`${cell} border-line md:border-transparent`} value={t.skill} onChange={(e) => patch(t.id, { skill: e.target.value })}>
                 {[...new Set([...skills, t.skill])].map((s) => <option key={s}>{s}</option>)}
               </select>

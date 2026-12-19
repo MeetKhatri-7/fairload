@@ -66,7 +66,7 @@ export function BriefForm({ project, skills, today, hasTasks, onProjectChange, o
           Deadline
           <input type="date" className={inputCls} min={addDays(today, 1)} value={project.deadline} onChange={(e) => onProjectChange({ ...project, deadline: e.target.value })} />
         </label>
-        <Button type="submit" disabled={!valid || loading} className="min-w-64">
+        <Button type="submit" disabled={!valid || loading} className="w-full sm:w-auto sm:min-w-64">
           <Sparkles size={18} className={loading ? 'animate-spin' : ''} />
           {loading ? 'Gemini is breaking your project into tasks…' : 'Break it down with AI'}
         </Button>
