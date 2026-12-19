@@ -80,3 +80,9 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/app/team/page.tsx` and `src/components/team/member-editor.tsx`. Add, edit and remove teammates. Each has a role, a leader flag (only one), free hours per day, and a 0–5 level for each skill. Custom skills can be added.
 - **Design decision:** if a plan already exists, any team change (hours, skills, removing someone) goes through the same minimal-change rebalance, so the plan never silently breaks.
 - **Verified by:** checked in the browser (cards, editor, skill levels). Lint clean.
+
+### 10. Project brief and AI task review (12:35–12:55)
+- **Tool:** Claude Code
+- **What AI produced:** `src/app/project/page.tsx`, `src/components/project/brief-form.tsx`, `src/components/project/task-review-table.tsx`. The leader writes the project in plain words and picks a deadline, then presses **"Break it down with AI"**. They can edit every suggested task (title, skill, hours, priority), delete or add tasks, and then press **"Share out the tasks fairly"**.
+- **Design decision:** the screen says plainly that hours are AI estimates and that nothing is assigned until the leader confirms. A badge shows whether tasks came from Gemini or the starter plan.
+- **Verified by:** in the browser, with Gemini unavailable the starter plan and a notice appear, and the rows are editable.
