@@ -74,3 +74,9 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** a "graph-paper notebook" look: navy ink on a light grid, a yellow highlighter colour for anything that just changed, and the same green / amber / red everywhere for OK / near the limit / overloaded. Fonts: Bricolage Grotesque for headings, Atkinson Hyperlegible (designed for readability) for text. The signature element is the **"fair line" chart**: everyone's workload as bars against a dashed 100%-of-free-time line.
 - **Landing page:** the problem in one sentence, the live demo team's chart, and the three features.
 - **Verified by:** checked in the browser. Lint is clean.
+
+### 9. Team page (12:20–12:35)
+- **Tool:** Claude Code
+- **What AI produced:** `src/app/team/page.tsx` and `src/components/team/member-editor.tsx`. Add, edit and remove teammates. Each has a role, a leader flag (only one), free hours per day, and a 0–5 level for each skill. Custom skills can be added.
+- **Design decision:** if a plan already exists, any team change (hours, skills, removing someone) goes through the same minimal-change rebalance, so the plan never silently breaks.
+- **Verified by:** checked in the browser (cards, editor, skill levels). Lint clean.
