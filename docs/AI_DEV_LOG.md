@@ -22,8 +22,8 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **Tool:** Claude Code
 - **What I asked:** Start step 1 of the plan.
 - **What AI produced:** Next.js 16 + TypeScript + Tailwind project, Vitest test setup, this log, and the survey questions in `docs/research/survey-questions.md`.
-- **What I reviewed or changed:** Created the GitHub repo and the Vercel project myself, and added my Gemini key to Vercel. Sent the survey to classmates.
-- **Verified by:** `npm test` passes. Starter page deploys on Vercel.
+- **What I reviewed or changed:** _(to fill in: creating the GitHub repo and Vercel project, adding the Gemini key, sending the survey)_
+- **Verified by:** `npm test` passes.
 
 ### 2. Core engine: capacity and workload (10:38–10:41)
 - **Tool:** Claude Code
