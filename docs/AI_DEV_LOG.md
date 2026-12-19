@@ -24,3 +24,10 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** Next.js 16 + TypeScript + Tailwind project, Vitest test setup, this log, and the survey questions in `docs/research/survey-questions.md`.
 - **What I reviewed or changed:** Created the GitHub repo and the Vercel project myself, and added my Gemini key to Vercel. Sent the survey to classmates.
 - **Verified by:** `npm test` passes. Starter page deploys on Vercel.
+
+### 2. Core engine: capacity and workload (10:38–10:41)
+- **Tool:** Claude Code
+- **What I asked:** Build the data model and the rules for each member's free time and workload.
+- **What AI produced:** `src/lib/types.ts`, `src/lib/dates.ts`, `src/lib/engine/capacity.ts`, `src/lib/engine/loads.ts`, and 17 unit tests written *before* the code (test-driven).
+- **Rules (my decisions in the design):** free time counts from today up to the day before the deadline, minus days away. Amber warning at 85% of free time, red overload above 100%. Dates use UTC so a time zone can never shift a day.
+- **Verified by:** tests failed first (code missing), then all 17 passed.
