@@ -52,3 +52,10 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **What AI produced:** `src/lib/engine/rebalance.ts` with 9 tests written first. It only takes work off people who are now over their free time (lowest priority first, then smallest), leaves everyone else's tasks alone, never moves finished work, and keeps in-progress work unless the person has no time at all. It then places the freed tasks with the same fair scoring and writes a summary like "Moved 2 tasks (7h). Deadline: At risk → On track."
 - **What I reviewed or changed:** "Deadline before" means the risk the change *would* cause if nobody re-planned, so the summary shows the real problem and the fix.
 - **Verified by:** tests failed first, then 52/52 passed.
+
+### 6. Demo team and saving in the browser (11:20–11:35)
+- **Tool:** Claude Code
+- **What I asked:** A realistic sample team so judges see a working plan instantly, plus saving that never crashes.
+- **What AI produced:** `src/lib/demo.ts` (Team Nova: 5 fictional Grade 12 students building "EcoWatt", a school energy-saving website, with 14 tasks), `src/lib/store.ts` (saves to the browser; falls back to the demo if saved data is corrupt or storage is blocked), `src/components/workspace-provider.tsx`, and 12 tests written first.
+- **What I reviewed or changed:** the first demo plan looked unfair: Kabir had 17% of his time used while Zoya had 90%. I had the load weight in the scoring doubled (30 → 60), so the demo is now spread between 37% and 65%. I also checked the demo story: "Arjun has exams for 5 days" → At risk → one 6h task moves to Kabir → On track.
+- **Verified by:** tests failed first, then 64/64 passed. Lint clean.

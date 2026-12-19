@@ -6,7 +6,7 @@ const PRIORITY_RANK: Record<Priority, number> = { high: 0, medium: 1, low: 2 };
 /** Weight per skill level (0–5). */
 const SKILL_WEIGHT = 10;
 /** Weight on projected load ratio: high enough that a 5/5 specialist doesn't take everything. */
-const LOAD_WEIGHT = 30;
+const LOAD_WEIGHT = 60;
 /** Penalty for pushing someone over 100% of their free time. */
 const OVER_PENALTY = 100;
 
