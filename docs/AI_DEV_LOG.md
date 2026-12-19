@@ -22,7 +22,7 @@ This log records every place AI was used: to plan and write the product (Claude 
 - **Tool:** Claude Code
 - **What I asked:** Start step 1 of the plan.
 - **What AI produced:** Next.js 16 + TypeScript + Tailwind project, Vitest test setup, this log, and the survey questions in `docs/research/survey-questions.md`.
-- **What I reviewed or changed:** Created the public GitHub repo and the Vercel project myself, and added my Gemini key as a Vercel environment variable (never committed). Live at https://fairload-one.vercel.app. Survey sent to classmates.
+- **What I reviewed or changed:** Created the public GitHub repo and the Vercel project myself, and added my Gemini key as a Vercel environment variable (never committed). Live at https://fairload-one.vercel.app. _(Survey: to confirm when sent.)_
 - **Verified by:** `npm test` passes.
 
 ### 2. Core engine: capacity and workload (10:38–10:41)
